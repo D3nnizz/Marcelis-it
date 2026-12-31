@@ -1,0 +1,500 @@
+/* Marcelis.it: gedeelde stijlen voor alle pagina's */
+
+/* ---------- Kleuren ---------- */
+
+:root {
+  color-scheme: light;
+  --vlak: #fff;
+  --kop: #00007f;
+  --tekst: #23233a;
+  --tekst-zacht: #56566e;
+  --actie: #00f;
+  --actie-hover: #00007f;
+  --op-actie: #fff;
+  --lijn: #d5d5e2;
+  --lijn-sterk: #00007f;
+  --rood: #f00;
+
+  --lettertype: "Avenir Next", "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --marge: clamp(1.25rem, 5vw, 4rem);
+  --ruimte: clamp(4.5rem, 10vw, 8.5rem);
+  --kop-hoogte: 5rem;
+}
+
+/* Donker: volgt het apparaat, tenzij de bezoeker zelf licht koos.
+   Houd dit blok gelijk aan het blok eronder. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-modus="licht"]) {
+    color-scheme: dark;
+    --vlak: #000;
+    --kop: #fff;
+    --tekst: #d6d6e0;
+    --tekst-zacht: #a2a2b4;
+    --actie: #6b8cff;
+    --actie-hover: #a3b7ff;
+    --op-actie: #000;
+    --lijn: #30303c;
+    --lijn-sterk: #fff;
+  }
+}
+
+:root[data-modus="donker"] {
+  color-scheme: dark;
+  --vlak: #000;
+  --kop: #fff;
+  --tekst: #d6d6e0;
+  --tekst-zacht: #a2a2b4;
+  --actie: #6b8cff;
+  --actie-hover: #a3b7ff;
+  --op-actie: #000;
+  --lijn: #30303c;
+  --lijn-sterk: #fff;
+}
+
+/* ---------- Basis ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--vlak);
+  color: var(--tekst);
+  font-family: var(--lettertype);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+
+h1, h2, h3 {
+  color: var(--kop);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 8.4vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+p { max-width: 38em; text-wrap: pretty; }
+
+a {
+  color: var(--actie);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--actie-hover);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--actie);
+  outline-offset: 4px;
+}
+
+main:focus { outline: none; }
+
+/* De rode punt uit het logo, alleen in grote koppen en het grote mailadres */
+.punt { color: var(--rood); }
+
+.binnen {
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--marge);
+}
+
+.naar-inhoud {
+  position: absolute;
+  top: 0;
+  left: var(--marge);
+  z-index: 1;
+  padding: 0.75rem 1rem;
+  background: var(--actie);
+  color: var(--op-actie);
+  transform: translateY(-110%);
+}
+
+.naar-inhoud:focus { transform: none; color: var(--op-actie); }
+
+/* Varianten per modus */
+.alleen-donker { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-modus="licht"]) .alleen-donker { display: block; }
+  :root:not([data-modus="licht"]) .alleen-licht { display: none; }
+}
+
+:root[data-modus="donker"] .alleen-donker { display: block; }
+:root[data-modus="donker"] .alleen-licht { display: none; }
+
+/* ---------- Kop van de site ---------- */
+
+.site-kop .binnen {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--kop-hoogte);
+}
+
+.logo { margin-right: auto; }
+.logo img { width: 10.5rem; }
+
+.menu {
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.menu a {
+  display: block;
+  padding-block: 0.625rem;
+  color: var(--tekst);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.menu a:hover { color: var(--actie); text-decoration: underline; }
+
+.menu [aria-current="page"] {
+  color: var(--kop);
+  font-weight: 700;
+}
+
+.menuknop,
+.modusknop {
+  height: 2.75rem;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--kop);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.menuknop { padding-inline: 0.75rem; font-weight: 600; }
+
+/* Zonder JavaScript doet de modusknop niets en blijft hij weg */
+.modusknop { display: none; }
+
+:root[data-js] .modusknop {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  padding: 0;
+  margin-right: -0.75rem;
+}
+
+.menuknop:hover,
+.modusknop:hover { border-color: currentColor; }
+
+@media (min-width: 62rem) {
+  .menuknop { display: none; }
+
+  /* Het menu is een popover op kleine schermen en een gewone rij op grote */
+  .menu {
+    position: static;
+    display: flex;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    background: none;
+    color: inherit;
+  }
+}
+
+@media (max-width: 61.99rem) {
+  .menu[popover] {
+    position: absolute;
+    inset: var(--kop-hoogte) 0 auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 var(--marge) 1.5rem;
+    border: 0;
+    border-bottom: 1px solid var(--lijn-sterk);
+    background: var(--vlak);
+  }
+
+  .menu a {
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--lijn);
+    font-size: 1.375rem;
+  }
+}
+
+/* ---------- Opening ---------- */
+
+.opening { padding-block: clamp(3.5rem, 9vw, 8rem) var(--ruimte); }
+
+.opening-tekst {
+  display: grid;
+  gap: 2rem;
+  margin-top: clamp(2rem, 4.5vw, 4rem);
+}
+
+.inleiding {
+  color: var(--tekst);
+  font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+  line-height: 1.45;
+}
+
+.knoppen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.knop {
+  display: inline-block;
+  padding: 0.8125rem 1.5rem;
+  border: 1px solid var(--actie);
+  background: var(--actie);
+  color: var(--op-actie);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.knop:hover {
+  border-color: var(--actie-hover);
+  background: var(--actie-hover);
+  color: var(--op-actie);
+}
+
+/* ---------- Secties ---------- */
+
+.sectie { padding-bottom: var(--ruimte); }
+.sectie > h2 { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+
+/* Hoofddiensten: brede rijen met een lijn erboven */
+.dienst {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--lijn-sterk);
+}
+
+.dienst:last-child { border-bottom: 1px solid var(--lijn-sterk); }
+
+.dienst h2,
+.dienst h3 {
+  font-size: clamp(1.75rem, 3.3vw, 2.875rem);
+  letter-spacing: -0.025em;
+}
+
+.dienst h3 a { color: inherit; text-decoration: none; }
+.dienst h3 a:hover { color: var(--actie); text-decoration: underline; text-decoration-thickness: 2px; }
+
+.onderwerpen {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+}
+
+.onderwerpen li {
+  padding-block: 0.625rem;
+  border-top: 1px solid var(--lijn);
+}
+
+/* Twee kolommen naast elkaar, zonder kaders */
+.kolommen {
+  display: grid;
+  gap: 2.5rem var(--marge);
+}
+
+.kolommen h3 { margin-bottom: 0.75rem; }
+.kolommen p + p { margin-top: 0.75rem; }
+
+/* Bijzaken: bewust kleiner dan de hoofddiensten */
+.bijzaken { font-size: 1rem; }
+.bijzaken h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+.bijzaken h3 { font-size: 1.125rem; letter-spacing: 0; }
+
+.dienst p + p { margin-top: 0.75rem; }
+
+.opening > .inleiding,
+.tekst .inleiding { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.opening > .knoppen { margin-top: 2rem; }
+.opening > .contactregels { margin-top: clamp(2rem, 4.5vw, 4rem); }
+
+h2.klein {
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+/* Bedrijfsgegevens */
+.gegevens {
+  max-width: 48rem;
+  margin-top: clamp(2rem, 4.5vw, 4rem);
+  border-bottom: 1px solid var(--lijn);
+}
+
+.gegevens div {
+  display: grid;
+  gap: 0 2rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--lijn);
+}
+
+.gegevens dt { color: var(--tekst-zacht); }
+
+@media (min-width: 36rem) {
+  .gegevens div { grid-template-columns: 12rem 1fr; }
+}
+
+/* Lopende tekst, zoals op de privacypagina */
+.tekst { padding-block: clamp(3.5rem, 9vw, 8rem) var(--ruimte); }
+
+.tekst h2 {
+  margin-top: 3rem;
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  letter-spacing: -0.015em;
+}
+
+.tekst p + p { margin-top: 1rem; }
+.tekst .datum { margin-top: 3rem; color: var(--tekst-zacht); font-size: 1rem; }
+
+/* Contact */
+.contactregels a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  font-size: clamp(1.5rem, 5.4vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 48rem) {
+  .kolommen { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 62rem) {
+  .opening-tekst {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+    column-gap: var(--marge);
+  }
+
+  .opening-tekst .knoppen { justify-content: end; }
+
+  .dienst {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--marge);
+  }
+
+  .onderwerpen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+}
+
+/* ---------- Foto's (uitleg in assets/fotos/README.md) ---------- */
+
+.foto img,
+.fotoraster img,
+.foto-naast-tekst img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.foto.staand img,
+.fotoraster.staand img,
+.foto-naast-tekst.staand img { aspect-ratio: 4 / 5; }
+
+.fotoraster.vierkant img { aspect-ratio: 1; }
+
+figcaption {
+  margin-top: 0.75rem;
+  color: var(--tekst-zacht);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.fotoraster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 2rem 1.5rem;
+}
+
+.foto-naast-tekst {
+  display: grid;
+  gap: 2rem var(--marge);
+  align-items: center;
+}
+
+.foto-naast-tekst h2,
+.foto-naast-tekst h3 { margin-bottom: 1rem; }
+
+@media (min-width: 48rem) {
+  .foto-naast-tekst { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Voet van de site ---------- */
+
+.site-voet {
+  border-top: 1px solid var(--lijn);
+  color: var(--tekst-zacht);
+  font-size: 1rem;
+}
+
+.site-voet .binnen {
+  display: grid;
+  gap: 2.5rem var(--marge);
+  padding-block: 3.5rem;
+}
+
+.site-voet .beeldmerk { width: 4rem; }
+
+.site-voet li a,
+.site-voet p a {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+
+@media (min-width: 36rem) {
+  .site-voet .binnen { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 62rem) {
+  .site-voet .binnen { grid-template-columns: 1.5fr 1fr 1fr 1fr; }
+}
+
+/* ---------- Beweging en contrast ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  a, .knop, .menuknop, .modusknop {
+    transition: color 0.12s, background-color 0.12s, border-color 0.12s;
+  }
+}
+
+@media (forced-colors: active) {
+  .knop { border-color: LinkText; }
+}
